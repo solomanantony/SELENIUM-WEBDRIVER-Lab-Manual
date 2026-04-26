@@ -20,8 +20,23 @@ print ("Name attr:", password_field.get_attribute ("name")) # 'password'
 print ("Type attr:", password_field.get_attribute ("type")) # 'password'
 
 
+# AVOID - absolute XPath (breaks if page structure changes)
+# bad = driver.find element (By. XPATH, "/html/body/div[2]/div/div/form/button")
 
+# RELATIVE XPath - preferred patterns :
+# 1. By attribute
+btn = driver. find element (By.XPATH, "//button [@type='submit' ]")
 
+# 2. By text content
+btn = driver. find element (By. XPATH, "//button [text ()='Login' ] ")
+
+# 3. contains () for partial match
+btn = driver. find element (By. XPATH, "//button [contains (text () , 'Login') ]")
+
+# 4. Parent-child navigation
+label = driver.find element (By. XPATH, "//div[@class='row']//label")
+
+print ("Button text:", btn.text)
 
 
 
