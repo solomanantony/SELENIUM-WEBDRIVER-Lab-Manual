@@ -39,4 +39,19 @@ label = driver.find_element (By. XPATH, "//div[@class='row']//label")
 print ("Button text:", btn.text)
 
 
+# CSS selector syntax:
+
+#id -> by id
+#.classname -> by class
+#tag -> by tag
+#[attr=value] -> by attribute
+#parent > child -> direct child
+#elem1 elem2 -> descendant
+
+username = driver.find_element (By. CSS_SELECTOR, "#username")
+password = driver.find_element (By. CSS_SELECTOR, "input [type='password' ] ")
+button = driver.find_element (By. CSS_SELECTOR, "button.radius")
+label = driver.find_element (By. CSS_SELECTOR, "label [for='username' ] ")
+
+print ("Button class:", button.get_attribute ("class"))
 
