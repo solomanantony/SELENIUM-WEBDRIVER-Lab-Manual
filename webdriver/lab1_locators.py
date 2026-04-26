@@ -6,3 +6,15 @@ from webdriver_manager.chrome import   ChromeDriverManager
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
 driver.get("https://the-internet.herokuapp.com/login")
 print("Opened login page:",driver.title)
+
+
+# HTML: <input id="username" ... >
+username_field = driver.find_element (By.ID, "username")
+print ("Tag name:", username_field.tag_name) #input
+print ("Enabled:", username_field.is_enabled()) #true
+print ("Displayed:", username_field.is_displayed()) #true
+
+
+
+
+
