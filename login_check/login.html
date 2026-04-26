@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Test Page</title>
+
+    <script>
+        function validateLogin() {
+            var user = document.getElementById("username").value;
+            var pass = document.getElementById("password").value;
+
+            if(user == "admin" && pass == "1234") {
+                document.getElementById("result").innerText = "Login Successful";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").innerText = "Login Failed";
+                document.getElementById("result").style.color = "red";
+            }
+        }
+    </script>
+</head>
+
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+    <h2>Simple Login Page</h2>
+
+    <input type="text" id="username" placeholder="Enter Username"><br><br>
+    <input type="password" id="password" placeholder="Enter Password"><br><br>
+
+    <button onclick="validateLogin()">Login</button>
+
+    <h3 id="result"></h3>
+</body>
+</html>
