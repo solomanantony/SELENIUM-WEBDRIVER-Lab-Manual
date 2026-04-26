@@ -55,3 +55,18 @@ label = driver.find_element (By. CSS_SELECTOR, "label [for='username' ] ")
 
 print ("Button class:", button.get_attribute ("class"))
 
+# Find all links on the page
+all_links = driver.find_elements (By. TAG_NAME, "a")
+print (f"Total links: {len(all_links)}")
+
+# Print first 5 link texts and hrefs
+
+for link in all_links [:5] :
+
+    print(f" {link.text:20} > {link.get_attribute ('href')}")
+
+# Find all input fields
+inputs = driver.find_elements (By.TAG_NAME, "input")
+print (f"Input fields: {len (inputs) }")
+
+driver.quit ()
